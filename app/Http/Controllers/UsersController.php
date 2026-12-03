@@ -113,4 +113,16 @@ class UsersController extends Controller
 
         return redirect()->route('users.index')->with('success', 'Data Pengguna berhasil dihapus.');
     }
+
+    /**
+     * Reset user password to default ("ubahsaya").
+     */
+    public function resetPassword(User $user)
+    {
+        $user->update([
+            'password' => Hash::make('ubahsaya'),
+        ]);
+
+        return redirect()->route('users.index')->with('success', 'Password pengguna ' . $user->name . ' berhasil direset menjadi "ubahsaya".');
+    }
 }

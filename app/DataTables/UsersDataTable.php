@@ -27,11 +27,15 @@ class UsersDataTable extends DataTable
             })
             ->addColumn('action', function ($user) {
                 return '
-                    <a href="' . route('users.edit', $user->id) . '" class="btn btn-sm btn-warning text-white px-3 rounded" ><i class="fa-solid fa-pen-to-square"></i></a>
+                    <a href="' . route('users.edit', $user->id) . '" class="btn btn-sm btn-warning text-white px-3 rounded" title="Edit"><i class="fa-solid fa-pen-to-square"></i></a>
+                    <form action="' . route('users.reset-password', $user->id) . '" method="POST" style="display: inline">
+                        ' . csrf_field() . '
+                        <button type="submit" class="btn btn-sm btn-info text-white px-3 rounded" title="Reset Password" onclick="return confirm(\'Yakin ingin mereset password pengguna ini menjadi ubahsaya?\')"><i class="fa-solid fa-key"></i></button>
+                    </form>
                     <form action="' . route('users.destroy', $user->id) . '" method="POST" style="display: inline">
                         ' . csrf_field() . '
                         ' . method_field('DELETE') . '
-                        <button type="submit" class="btn btn-sm btn-danger px-3 rounded" onclick="return confrm(\'Yakin ingin menghapus data ini?\')"><i class="fa-solid fa-trash"></i></button>
+                        <button type="submit" class="btn btn-sm btn-danger px-3 rounded" title="Hapus" onclick="return confirm(\'Yakin ingin menghapus data ini?\')"><i class="fa-solid fa-trash"></i></button>
                     </form>
                 ';
             })
@@ -88,8 +92,8 @@ class UsersDataTable extends DataTable
                 ->title('AKSI')
                 ->exportable(false)
                 ->printable(false)
-                ->width('15%')
-                ->addClass('text-center'),
+                ->width('18%')
+                ->addClass('text-center text-nowrap'),
         ];
     }
 
