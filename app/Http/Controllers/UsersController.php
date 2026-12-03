@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Mahasiswa;
 use App\DataTables\UsersDataTable;
 use Illuminate\Support\Facades\Hash;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class UsersController extends Controller
 {
@@ -123,6 +124,8 @@ class UsersController extends Controller
             'password' => Hash::make('ubahsaya'),
         ]);
 
-        return redirect()->route('users.index')->with('success', 'Password pengguna ' . $user->name . ' berhasil direset menjadi "ubahsaya".');
+        Alert::success('Berhasil', 'Password pengguna ' . $user->name . ' berhasil direset menjadi "ubahsaya".')->autoclose(3000)->toToast();
+
+        return redirect()->route('users.index');
     }
 }

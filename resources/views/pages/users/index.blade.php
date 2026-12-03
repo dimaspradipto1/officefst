@@ -50,4 +50,26 @@
 
 @push('scripts')
     {!! $dataTable->scripts() !!}
+    <script>
+        $(document).on('click', '.btn-reset-password', function(e) {
+            e.preventDefault();
+            const form = $(this).closest('form');
+            const userName = $(this).data('name');
+
+            Swal.fire({
+                title: 'Reset Password?',
+                text: 'Yakin ingin mereset password ' + userName + ' menjadi "ubahsaya"?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, Reset!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        });
+    </script>
 @endpush

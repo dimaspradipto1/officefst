@@ -28,9 +28,9 @@ class UsersDataTable extends DataTable
             ->addColumn('action', function ($user) {
                 return '
                     <a href="' . route('users.edit', $user->id) . '" class="btn btn-sm btn-warning text-white px-3 rounded" title="Edit"><i class="fa-solid fa-pen-to-square"></i></a>
-                    <form action="' . route('users.reset-password', $user->id) . '" method="POST" style="display: inline">
+                    <form action="' . route('users.reset-password', $user->id) . '" method="POST" style="display: inline" class="form-reset-password">
                         ' . csrf_field() . '
-                        <button type="submit" class="btn btn-sm btn-info text-white px-3 rounded" title="Reset Password" onclick="return confirm(\'Yakin ingin mereset password pengguna ini menjadi ubahsaya?\')"><i class="fa-solid fa-key"></i></button>
+                        <button type="button" class="btn btn-sm btn-info text-white px-3 rounded btn-reset-password" data-name="' . e($user->name) . '" title="Reset Password"><i class="fa-solid fa-key"></i></button>
                     </form>
                     <form action="' . route('users.destroy', $user->id) . '" method="POST" style="display: inline">
                         ' . csrf_field() . '
